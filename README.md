@@ -100,7 +100,17 @@ Watch the Project in Action
 https://github.com/user-attachments/assets/f2c1add1-a0ae-4592-b374-48e41ddaf996
 
 
+## Hardware Schematic (KiCad 10.0.6 — Rev 1.0)
 
+![DTMF Controller v2 Schematic](DTMF_Controller_v2_Schematic.png)
+
+* **Date:** 2026-12-24
+* **Input Protection:** `F1` (3A slow-blow fuse) → `D_TVS1` (`P6KE15A` TVS clamp) → `D1` (`1N5822` reverse-polarity Schottky) → `+12V` rail (`C5` 470µF/25V, `C6` 100nF).
+* **Power Regulation:** Dual `LM2596` buck converters — dedicated `+4V_SIM` for SIM800L and `+5V` for ESP32 DevKit V1, LCD, buzzer, and relays.
+* **MCU Core:** `ESP32 DevKit V1` (30-pin) — `GPIO25` (Relay 1), `GPIO26` (Relay 2), `GPIO33` (Buzzer), `GPIO32`/`GPIO27` (Buttons), `GPIO4` (`SIM_RST_CTRL`), `UART2` (`GPIO17`/`GPIO16`), `I2C` (`GPIO21`/`GPIO22`).
+* **GSM Module:** `SIM800L` with `C1` (`1000µF/16V`) + `C2` (`100nF`) decoupling and `Q4` (`2N2222`) reset driver. *(Note: `R1`/`R10` on UART are 1kΩ series resistors only; a voltage divider is recommended on `ESP32 TX → SIM800L RX`.)*
+* **Display & I/O:** Bidirectional `3.3V ↔ 5V` I2C level shifter for `16×2 I2C LCD`, `PESD5V0S1BA` ESD-protected push buttons (enable `INPUT_PULLUP` + software debounce in firmware), `5V` active buzzer (`Q3` + `D6`), and `2× SRD-05VDC-SL-C` relays (`Q1`/`Q2` + `1N4007` flyback diodes).
+* **Status:** Schematic Rev 1.0 complete; PCB layout in progress.
 <img width="2816" height="1536" alt="بلوك دايجرام" src="https://github.com/user-attachments/assets/acfa50e0-dfbc-402f-9446-f4ed74148564" />
 
 
