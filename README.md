@@ -102,7 +102,7 @@ https://github.com/user-attachments/assets/f2c1add1-a0ae-4592-b374-48e41ddaf996
 
 ## Hardware Schematic (KiCad 10.0.6 — Rev 1.0)
 
-![DTMF Controller v2 Schematic](DTMF_Controller_v2_Schematic.png)
+![DTMF Controller v2 Schematic](DTMF_Controller_v2_Schematic.webp)
 
 * **Date:** 2026-12-24
 * **Input Protection:** `F1` (3A slow-blow fuse) → `D_TVS1` (`P6KE15A` TVS clamp) → `D1` (`1N5822` reverse-polarity Schottky) → `+12V` rail (`C5` 470µF/25V, `C6` 100nF).
